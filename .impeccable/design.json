@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T12:12:16Z",
+  "title": "Design System: 对话成片",
+  "extensions": {
+    "colorMeta": {
+      "night-bg": {
+        "role": "neutral",
+        "displayName": "Night Registry Green",
+        "canonical": "#101915",
+        "tonalRamp": ["oklch(15% 0.0054 165.79)", "oklch(25% 0.0101 165.79)", "oklch(37% 0.0139 165.79)", "oklch(49% 0.0155 165.79)", "oklch(61% 0.0155 165.79)", "oklch(73% 0.0132 165.79)", "oklch(84% 0.0085 165.79)", "oklch(94% 0.0034 165.79)"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Matte Panel Green",
+        "canonical": "#14221b",
+        "tonalRamp": ["oklch(15% 0.0083 162.15)", "oklch(25% 0.0154 162.15)", "oklch(37% 0.0213 162.15)", "oklch(49% 0.0237 162.15)", "oklch(61% 0.0237 162.15)", "oklch(73% 0.0201 162.15)", "oklch(84% 0.0130 162.15)", "oklch(94% 0.0052 162.15)"]
+      },
+      "message": {
+        "role": "neutral",
+        "displayName": "Assistant Specimen Green",
+        "canonical": "#17251d",
+        "tonalRamp": ["oklch(15% 0.0086 158.93)", "oklch(25% 0.0160 158.93)", "oklch(37% 0.0221 158.93)", "oklch(49% 0.0246 158.93)", "oklch(61% 0.0246 158.93)", "oklch(73% 0.0209 158.93)", "oklch(84% 0.0135 158.93)", "oklch(94% 0.0054 158.93)"]
+      },
+      "user-message": {
+        "role": "neutral",
+        "displayName": "User Specimen Green",
+        "canonical": "#1b3024",
+        "tonalRamp": ["oklch(15% 0.0123 158.18)", "oklch(25% 0.0228 158.18)", "oklch(37% 0.0315 158.18)", "oklch(49% 0.0350 158.18)", "oklch(61% 0.0350 158.18)", "oklch(73% 0.0298 158.18)", "oklch(84% 0.0193 158.18)", "oklch(94% 0.0077 158.18)"]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Moss",
+        "canonical": "#1d2d23",
+        "tonalRamp": ["oklch(15% 0.0099 156.62)", "oklch(25% 0.0184 156.62)", "oklch(37% 0.0255 156.62)", "oklch(49% 0.0283 156.62)", "oklch(61% 0.0283 156.62)", "oklch(73% 0.0240 156.62)", "oklch(84% 0.0156 156.62)", "oklch(94% 0.0062 156.62)"]
+      },
+      "player": {
+        "role": "neutral",
+        "displayName": "Deep Projection Green",
+        "canonical": "#0d1511",
+        "tonalRamp": ["oklch(15% 0.0051 162.88)", "oklch(25% 0.0095 162.88)", "oklch(37% 0.0131 162.88)", "oklch(49% 0.0146 162.88)", "oklch(61% 0.0146 162.88)", "oklch(73% 0.0124 162.88)", "oklch(84% 0.0080 162.88)", "oklch(94% 0.0032 162.88)"]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Input Night Green",
+        "canonical": "#0f1913",
+        "tonalRamp": ["oklch(15% 0.0066 157.85)", "oklch(25% 0.0123 157.85)", "oklch(37% 0.0170 157.85)", "oklch(49% 0.0189 157.85)", "oklch(61% 0.0189 157.85)", "oklch(73% 0.0161 157.85)", "oklch(84% 0.0104 157.85)", "oklch(94% 0.0042 157.85)"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Registry Border",
+        "canonical": "#2b3b31",
+        "tonalRamp": ["oklch(15% 0.0096 157.15)", "oklch(25% 0.0177 157.15)", "oklch(37% 0.0246 157.15)", "oklch(49% 0.0273 157.15)", "oklch(61% 0.0273 157.15)", "oklch(73% 0.0232 157.15)", "oklch(84% 0.0150 157.15)", "oklch(94% 0.0060 157.15)"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Registry Border",
+        "canonical": "#42564a",
+        "tonalRamp": ["oklch(15% 0.0111 158.43)", "oklch(25% 0.0205 158.43)", "oklch(37% 0.0284 158.43)", "oklch(49% 0.0316 158.43)", "oklch(61% 0.0316 158.43)", "oklch(73% 0.0269 158.43)", "oklch(84% 0.0174 158.43)", "oklch(94% 0.0070 158.43)"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Cool Off-White",
+        "canonical": "#e4e9df",
+        "tonalRamp": ["oklch(15% 0.0050 128.63)", "oklch(25% 0.0093 128.63)", "oklch(37% 0.0129 128.63)", "oklch(49% 0.0144 128.63)", "oklch(61% 0.0144 128.63)", "oklch(73% 0.0122 128.63)", "oklch(84% 0.0079 128.63)", "oklch(94% 0.0032 128.63)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Sage",
+        "canonical": "#a9baae",
+        "tonalRamp": ["oklch(15% 0.0088 155.00)", "oklch(25% 0.0164 155.00)", "oklch(37% 0.0227 155.00)", "oklch(49% 0.0252 155.00)", "oklch(61% 0.0252 155.00)", "oklch(73% 0.0214 155.00)", "oklch(84% 0.0139 155.00)", "oklch(94% 0.0055 155.00)"]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Quiet Sage",
+        "canonical": "#8ea395",
+        "tonalRamp": ["oklch(15% 0.0109 156.32)", "oklch(25% 0.0202 156.32)", "oklch(37% 0.0280 156.32)", "oklch(49% 0.0311 156.32)", "oklch(61% 0.0311 156.32)", "oklch(73% 0.0264 156.32)", "oklch(84% 0.0171 156.32)", "oklch(94% 0.0068 156.32)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Oxidized Green",
+        "canonical": "#72b99a",
+        "tonalRamp": ["oklch(15% 0.0299 164.67)", "oklch(25% 0.0555 164.67)", "oklch(37% 0.0768 164.67)", "oklch(49% 0.0854 164.67)", "oklch(61% 0.0854 164.67)", "oklch(73% 0.0726 164.67)", "oklch(84% 0.0470 164.67)", "oklch(94% 0.0188 164.67)"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Hover Oxidized Green",
+        "canonical": "#91cbb0",
+        "tonalRamp": ["oklch(15% 0.0249 164.23)", "oklch(25% 0.0463 164.23)", "oklch(37% 0.0642 164.23)", "oklch(49% 0.0713 164.23)", "oklch(61% 0.0713 164.23)", "oklch(73% 0.0606 164.23)", "oklch(84% 0.0392 164.23)", "oklch(94% 0.0157 164.23)"]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Focus Mint",
+        "canonical": "#9fd5b8",
+        "tonalRamp": ["oklch(15% 0.0242 160.95)", "oklch(25% 0.0450 160.95)", "oklch(37% 0.0623 160.95)", "oklch(49% 0.0692 160.95)", "oklch(61% 0.0692 160.95)", "oklch(73% 0.0588 160.95)", "oklch(84% 0.0380 160.95)", "oklch(94% 0.0152 160.95)"]
+      },
+      "measure": {
+        "role": "secondary",
+        "displayName": "Measurement Mint",
+        "canonical": "#bce4ce",
+        "tonalRamp": ["oklch(15% 0.0180 161.09)", "oklch(25% 0.0335 161.09)", "oklch(37% 0.0463 161.09)", "oklch(49% 0.0515 161.09)", "oklch(61% 0.0515 161.09)", "oklch(73% 0.0438 161.09)", "oklch(84% 0.0283 161.09)", "oklch(94% 0.0113 161.09)"]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Warning Amber",
+        "canonical": "#d3a657",
+        "tonalRamp": ["oklch(15% 0.0387 79.82)", "oklch(25% 0.0719 79.82)", "oklch(37% 0.0996 79.82)", "oklch(49% 0.1106 79.82)", "oklch(61% 0.1106 79.82)", "oklch(73% 0.0940 79.82)", "oklch(84% 0.0609 79.82)", "oklch(94% 0.0243 79.82)"]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Recovery Coral",
+        "canonical": "#e39a8c",
+        "tonalRamp": ["oklch(15% 0.0317 31.27)", "oklch(25% 0.0590 31.27)", "oklch(37% 0.0816 31.27)", "oklch(49% 0.0907 31.27)", "oklch(61% 0.0907 31.27)", "oklch(73% 0.0771 31.27)", "oklch(84% 0.0499 31.27)", "oklch(94% 0.0200 31.27)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Video Content Heading", "purpose": "Markdown headings inside the 1080p conversation, never a marketing hero." },
+      "headline": { "displayName": "Conversation Header", "purpose": "The 30px conversation title in the video header." },
+      "title": { "displayName": "Product Title", "purpose": "Product identity in the 56px application header." },
+      "panel-title": { "displayName": "Panel Title", "purpose": "Input, preview and settings panel headings." },
+      "body": { "displayName": "UI Body", "purpose": "Conversation source and continuous UI reading." },
+      "support": { "displayName": "Supporting Text", "purpose": "Descriptions, parse states and warnings." },
+      "control": { "displayName": "Control Label", "purpose": "Secondary buttons, icon buttons and other 500-weight controls." },
+      "control-strong": { "displayName": "Primary Control Label", "purpose": "The 600-weight primary action label." },
+      "field-value": { "displayName": "Field Value", "purpose": "Compact 11px native select values in Noto Sans SC." },
+      "video-body": { "displayName": "Video Body", "purpose": "Readable 27px paragraphs and list items in the 1920×1080 composition." },
+      "code": { "displayName": "Code", "purpose": "JetBrains Mono code blocks with wrapping and continuation indentation." },
+      "measure": { "displayName": "Primary Measurement", "purpose": "Estimated duration and other primary numeric readouts." },
+      "label": { "displayName": "Measurement Label", "purpose": "Version, character count, format badge and parameter output." }
+    },
+    "shadows": [
+      { "name": "preview-structural", "value": "0 16px 40px #00000038", "purpose": "The sole structural elevation, separating the rendered preview from the flat workbench." },
+      { "name": "input-focus", "value": "0 0 0 2px #101915, 0 0 0 4px #72b99a55", "purpose": "A two-layer state ring for the focused conversation input, not decorative elevation." }
+    ],
+    "motion": [
+      { "name": "control-transition", "value": "background-color 160ms ease, border-color 160ms ease, color 160ms ease", "purpose": "Quiet state changes for buttons and icon buttons." },
+      { "name": "render-progress", "value": "transform 200ms ease", "purpose": "ScaleX updates on the export render progress fill." },
+      { "name": "block-reveal", "value": "timeline interpolation: clip-path inset + opacity 0.35→1 + translateY(8px→0)", "purpose": "Deterministic content-block reveal shared by preview and export." },
+      { "name": "shared-scroll", "value": "translateY(-scroll), linear frame interpolation between shared timeline event boundaries", "purpose": "Vertical reading follow only when required by the current block; no independent animation clock." },
+      { "name": "reduced-motion", "value": "transition-duration: .01ms !important", "purpose": "Workbench preference fallback under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "compact-desktop", "value": "max-width: 1240px" },
+      { "name": "two-column", "value": "max-width: 1020px" },
+      { "name": "stacked", "value": "max-width: 680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Oxidized-green main action for export and other primary operations.",
+      "html": "<button class='ds-btn-primary' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4'/></svg>导出 MP4</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:8px 13px; border:1px solid #72b99a; border-radius:5px; background:#72b99a; color:#101915; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:12px; font-weight:600; line-height:1.2; cursor:pointer; transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease; } .ds-btn-primary svg { width:16px; height:16px; } .ds-btn-primary:hover:not(:disabled) { background:#91cbb0; border-color:#91cbb0; } .ds-btn-primary:focus-visible { outline:2px solid #9fd5b8; outline-offset:3px; } .ds-btn-primary:disabled { cursor:not-allowed; opacity:.45; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Moss-filled secondary action with a strong hairline border.",
+      "html": "<button class='ds-btn-secondary' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/><path d='M14 2v6h6M12 18v-6M9 15l3-3 3 3'/></svg>导入 .txt</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:8px 13px; border:1px solid #42564a; border-radius:5px; background:#1d2d23; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:12px; font-weight:500; line-height:1.2; cursor:pointer; transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease; } .ds-btn-secondary svg { width:16px; height:16px; } .ds-btn-secondary:hover { background:#263a2d; border-color:#5b7363; } .ds-btn-secondary:focus-visible { outline:2px solid #9fd5b8; outline-offset:3px; }"
+    },
+    {
+      "name": "Conversation Input",
+      "kind": "input",
+      "refersTo": "conversation-input",
+      "description": "Tall source editor with precise focus, validation and recovery feedback.",
+      "html": "<label class='ds-conversation-field'><span class='ds-conversation-label'>对话原文</span><textarea class='ds-conversation-input' spellcheck='false' placeholder='用户：把这段对话变成视频'>用户：请保留原文。\n助手：会按内容块生成回放。</textarea><span class='ds-parse-status'>2 条消息 · 原文已保留</span></label>",
+      "css": ".ds-conversation-field { display:flex; flex-direction:column; color:#a9baae; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:12px; } .ds-conversation-label { margin-bottom:8px; } .ds-conversation-input { display:block; width:100%; height:360px; min-height:360px; resize:vertical; padding:14px; border:1px solid #42564a; border-radius:6px; outline:none; background:#0f1913; color:#e4e9df; caret-color:#72b99a; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:13px; line-height:1.75; } .ds-conversation-input::placeholder { color:#8ea395; } .ds-conversation-input:focus { border-color:#72b99a; box-shadow:0 0 0 2px #101915,0 0 0 4px #72b99a55; } .ds-conversation-input:focus-visible { outline:none; } .ds-parse-status { min-height:22px; margin-top:10px; color:#9fd5b8; font-size:12px; line-height:1.55; }"
+    },
+    {
+      "name": "Settings Controls",
+      "kind": "input",
+      "refersTo": "settings-select",
+      "description": "Compact native select and range controls with monospaced parameter output.",
+      "html": "<div class='ds-settings-controls'><label class='ds-settings-field'><span>起始消息</span><select><option>第一条</option><option>M02 · 助手</option></select></label><label class='ds-settings-field'><span>全局速度 <output>1.0×</output></span><input type='range' min='0.5' max='2.5' step='0.1' value='1'/><span class='ds-range-labels'><small>0.5×</small><small>2.5×</small></span></label></div>",
+      "css": ".ds-settings-controls { display:grid; gap:16px; color:#a9baae; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:12px; } .ds-settings-field { display:flex; flex-direction:column; gap:8px; } .ds-settings-field > span { display:flex; justify-content:space-between; align-items:center; gap:8px; } .ds-settings-field select { width:100%; min-width:0; height:36px; padding:0 28px 0 9px; border:1px solid #42564a; border-radius:5px; background:#101915; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:11px; } .ds-settings-field select:focus-visible { outline:2px solid #9fd5b8; outline-offset:3px; } .ds-settings-field output { color:#bce4ce; font-family:'JetBrains Mono',monospace; font-size:11px; } .ds-settings-field input[type='range'] { width:100%; height:18px; margin:0; accent-color:#72b99a; cursor:pointer; } .ds-settings-field input[type='range']:focus-visible { outline:2px solid #9fd5b8; outline-offset:3px; } .ds-settings-field .ds-range-labels { color:#8ea395; font-family:'JetBrains Mono',monospace; }"
+    },
+    {
+      "name": "Measurement Work Panel",
+      "kind": "card",
+      "refersTo": "work-panel",
+      "description": "Flat matte panel with hairline structure and a monospaced duration readout.",
+      "html": "<section class='ds-work-panel'><div class='ds-panel-heading'><div><h2>播放设置</h2><p>调整会同时作用于预览与导出</p></div></div><div class='ds-duration-readout'><span>预估成片</span><strong>00:46</strong><small>1920 × 1080 · 30 FPS</small></div></section>",
+      "css": ".ds-work-panel { padding:18px; border:1px solid #2b3b31; border-radius:8px; background:#14221b; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; } .ds-panel-heading { margin-bottom:16px; } .ds-panel-heading h2 { margin:0 0 5px; font-size:15px; line-height:1.35; font-weight:600; } .ds-panel-heading p { margin:0; color:#a9baae; font-size:12px; line-height:1.6; } .ds-duration-readout { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:3px 10px; padding:13px 0 16px; border-top:1px solid #2b3b31; border-bottom:1px solid #2b3b31; } .ds-duration-readout > span { color:#a9baae; font-size:12px; } .ds-duration-readout strong { color:#bce4ce; font-family:'JetBrains Mono',monospace; font-size:25px; font-weight:500; } .ds-duration-readout small { grid-column:1/-1; color:#a9baae; font-family:'JetBrains Mono',monospace; font-size:10px; }"
+    },
+    {
+      "name": "Application Header",
+      "kind": "nav",
+      "refersTo": "app-header",
+      "description": "Fixed-height local workbench identity and offline status bar.",
+      "html": "<header class='ds-app-header'><div class='ds-product-identity'><span class='ds-product-mark' aria-hidden='true'>对</span><h1>对话成片</h1><span class='ds-version-label'>MVP</span></div><div class='ds-local-status'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z'/><path d='m9 12 2 2 4-4'/></svg><span>本机处理</span><span class='ds-status-divider'></span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/><path d='M2 12h20M6 16h.01M10 16h.01'/></svg><span>无云端渲染</span></div></header>",
+      "css": ".ds-app-header { height:56px; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid #2b3b31; background:#14221b; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; } .ds-product-identity,.ds-local-status { display:flex; align-items:center; gap:10px; } .ds-product-identity h1 { margin:0; font-size:18px; line-height:1; font-weight:600; letter-spacing:.01em; } .ds-product-mark { display:grid; place-items:center; width:28px; height:28px; border:1px solid #72b99a; border-radius:5px; color:#72b99a; font-size:14px; font-weight:600; } .ds-version-label { padding-left:10px; border-left:1px solid #42564a; color:#a9baae; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; } .ds-local-status { color:#bce4ce; font-size:12px; } .ds-local-status svg { width:16px; height:16px; } .ds-status-divider { width:1px; height:16px; margin:0 3px; background:#42564a; } @media (max-width:680px) { .ds-app-header { padding:0 14px; } .ds-version-label { display:none; } }"
+    },
+    {
+      "name": "Preview Format Badge",
+      "kind": "chip",
+      "refersTo": "preview-badge",
+      "description": "Non-interactive monospaced aspect-ratio measurement badge.",
+      "html": "<span class='ds-preview-badge'>16:9</span>",
+      "css": ".ds-preview-badge { display:inline-block; padding:4px 7px; border:1px solid #42564a; border-radius:4px; background:transparent; color:#bce4ce; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; }"
+    },
+    {
+      "name": "Empty Preview Frame",
+      "kind": "custom",
+      "refersTo": "player-frame",
+      "description": "Structurally elevated 16:9 preview with a quiet recovery-oriented empty state.",
+      "html": "<div class='ds-player-frame'><div class='ds-preview-empty'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M12 8v4M12 16h.01'/></svg><strong>等待有效对话</strong><span>在左侧修正输入后，这里会显示成片预览。</span></div></div>",
+      "css": ".ds-player-frame { width:100%; overflow:hidden; border:1px solid #42564a; border-radius:8px; background:#0d1511; box-shadow:0 16px 40px #00000038; color:#a9baae; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; } .ds-preview-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; aspect-ratio:16/9; padding:30px; text-align:center; } .ds-preview-empty svg { width:28px; height:28px; } .ds-preview-empty strong { color:#e4e9df; font-size:16px; } .ds-preview-empty span { max-width:34ch; font-size:13px; line-height:1.7; }"
+    },
+    {
+      "name": "Export Progress",
+      "kind": "custom",
+      "refersTo": "work-panel",
+      "description": "Local MP4 export summary with a shared-action render progress state.",
+      "html": "<section class='ds-export-panel' aria-label='导出视频'><div class='ds-export-summary'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4'/></svg><div><strong>本地 MP4 导出</strong><span>H.264 · yuv420p · 单任务渲染</span></div></div><div class='ds-export-action'><div class='ds-render-progress' role='status'><span style='transform:scaleX(.46)'></span><small>46% · 正在渲染，请保持页面打开</small></div><button class='ds-export-cancel' type='button'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='1'/></svg>取消</button></div></section>",
+      "css": ".ds-export-panel { padding:14px 16px; border:1px solid #2b3b31; border-radius:8px; background:#14221b; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; } .ds-export-summary { display:flex; align-items:center; gap:11px; color:#72b99a; } .ds-export-summary > svg { width:20px; height:20px; } .ds-export-summary > div { display:flex; flex-direction:column; gap:3px; } .ds-export-summary strong { color:#e4e9df; font-size:13px; } .ds-export-summary span { color:#a9baae; font-family:'JetBrains Mono',monospace; font-size:10px; } .ds-export-action { display:flex; align-items:center; justify-content:flex-end; gap:11px; margin-top:-38px; } .ds-render-progress { position:relative; flex:1; min-width:100px; height:34px; overflow:hidden; border:1px solid #2b3b31; border-radius:5px; background:#101915; } .ds-render-progress > span { position:absolute; inset:0; background:#294534; transform-origin:left; transition:transform 200ms ease; } .ds-render-progress small { position:relative; display:flex; align-items:center; height:100%; padding:0 10px; color:#e4e9df; font-size:11px; } .ds-export-cancel { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:8px 13px; border:1px solid #42564a; border-radius:5px; background:#1d2d23; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; font-size:12px; font-weight:500; cursor:pointer; transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease; } .ds-export-cancel svg { width:15px; height:15px; } .ds-export-cancel:hover { background:#263a2d; border-color:#5b7363; } .ds-export-cancel:focus-visible { outline:2px solid #9fd5b8; outline-offset:3px; } @media (max-width:680px) { .ds-export-action { flex-wrap:wrap; margin-top:14px; justify-content:stretch; } .ds-render-progress { flex-basis:100%; } }"
+    },
+    {
+      "name": "Active Content Block",
+      "kind": "custom",
+      "refersTo": "message-assistant",
+      "description": "Signature specimen message with a single timeline-driven registration frame.",
+      "html": "<article class='ds-message'><div class='ds-message-identity'><span class='ds-message-avatar'>AI</span><span>助手</span><span class='ds-message-number'>M02</span></div><div class='ds-message-body'><div class='ds-content-block ds-is-active'><span class='ds-registration-mark' aria-hidden='true'></span><p>当前状态、输入事件，以及确定性的迁移规则。比如 <code>idle → loading → ready</code>，每一次变化都应由输入明确触发。</p></div></div></article>",
+      "css": ".ds-message { max-width:1500px; margin:0 auto 34px; color:#e4e9df; font-family:'Noto Sans SC','Segoe UI Emoji',sans-serif; } .ds-message-identity { display:flex; align-items:center; gap:12px; margin-bottom:12px; color:#b7c4ba; font-size:18px; } .ds-message-avatar { display:grid; place-items:center; width:36px; height:36px; border:1px solid #42564a; border-radius:50%; color:#e4e9df; font-size:14px; font-weight:600; } .ds-message-number { margin-left:auto; color:#8ea395; font-family:'JetBrains Mono',monospace; font-size:14px; } .ds-message-body { margin-left:48px; padding:8px 28px; border:1px solid #2b3b31; border-radius:8px; background:#17251d; } .ds-content-block { position:relative; padding:12px 0; transform-origin:center top; } .ds-content-block p { margin:0; font-size:27px; line-height:1.72; overflow-wrap:anywhere; } .ds-content-block code { padding:2px 7px; border-radius:4px; background:#26352d; color:#bce4ce; font-family:'JetBrains Mono',monospace; font-size:.88em; } .ds-is-active { outline:1px solid color-mix(in srgb,#72b99a 68%,transparent); outline-offset:8px; border-radius:2px; } .ds-registration-mark::before,.ds-registration-mark::after { content:''; position:absolute; width:16px; height:16px; top:-9px; pointer-events:none; } .ds-registration-mark::before { left:-9px; border-top:2px solid #72b99a; border-left:2px solid #72b99a; } .ds-registration-mark::after { right:-9px; border-top:2px solid #72b99a; border-right:2px solid #72b99a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "夜间标本登记册",
+    "overview": "这个系统像夜间核对样本一样工作：安静、精确、低噪声。工作台保留熟悉的产品控件，让输入、参数、预览和导出都可预期；视频内部则用标本编号、细边框和当前块取景标记建立阅读秩序。视觉注意力只属于当前阅读块，其余区域保持可追溯而不争夺注意。\n\n深绿哑光表面、冷灰白文字与氧化绿当前态构成主语言，琥珀只承担警告。界面采用紧凑密度与平面分层，不使用营销化陈列、玻璃拟态或装饰渐变；预览的唯一结构性投影用于把成片从工作台中托起。组件哲学是 restrained and precise：状态明确，动作直接，装饰让位于原文、测量和共享块级时间线。",
+    "keyCharacteristics": [
+      "深绿哑光底、冷灰白正文、氧化绿当前态与琥珀警告。",
+      "Noto Sans SC 负责语言，JetBrains Mono 负责代码、编号和测量。",
+      "56px 顶栏与桌面三列工作台，窄屏按预览、输入、设置堆叠。",
+      "8px 主圆角、细边框和平面分层，仅预览使用柔和偏移阴影。",
+      "仅当前内容块显示取景标记，滚动与显现由共享块级时间线确定。"
+    ],
+    "rules": [
+      { "name": "The Current-State Green Rule", "body": "氧化绿只标记主动作、当前阅读块、焦点与有效状态；同一时刻只有一个内容块可以携带当前态取景标记。", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Noto Sans SC 负责所有连续语言，JetBrains Mono 负责代码与测量；不要用等宽字体排正文，也不要为营销层级增加展示字体。", "section": "typography" },
+      { "name": "The Flat Registry Rule", "body": "面板和消息默认保持平面；阴影只服务预览的结构层级与输入焦点，不为卡片悬停、装饰发光或营销深度增加新阴影。", "section": "elevation" }
+    ],
+    "dos": [
+      "Do 在宽屏保留 56px 顶栏、360px / 流体 / 300px 三列与 16px gutters，在 680px 以下按预览、输入、设置堆叠。",
+      "Do 使用 Noto Sans SC 排连续语言，使用 JetBrains Mono 排代码、编号、格式、时长和参数。",
+      "Do 让取景轮廓与角标只属于当前内容块，并让显现和滚动读取同一份块级时间线。",
+      "Do 以深绿明度层级和 1px 边界组织表面，仅给预览保留 0 16px 40px 的柔和结构阴影。",
+      "Do 让琥珀只承担警告，让错误文本同时说明恢复方式。",
+      "Do 保持 1920×1080 成片排版独立于工作台响应式布局，长文与代码自然换行。"
+    ],
+    "donts": [
+      "Don't 添加营销 hero、玻璃拟态、装饰渐变或与操作无关的视觉宣传层。",
+      "Don't 同时高亮多个阅读块，或把氧化绿扩散成无语义的大面积装饰。",
+      "Don't 把工作台变成带轨道与剪辑手柄的专业时间线编辑器。",
+      "Don't 用胶囊圆角替换 8px 主圆角；圆形只留给头像和强调色样本。",
+      "Don't 为普通卡片增加硬偏移阴影、悬浮投影或装饰光晕。",
+      "Don't 让预览与导出各自推算动画，或用横向自动滚动展示超宽代码。"
+    ]
+  }
+}

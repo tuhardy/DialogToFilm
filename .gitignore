@@ -1,0 +1,17 @@
+node_modules/
+dist-web/
+out/
+.runtime/
+.remotion/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/shots/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

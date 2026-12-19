@@ -1,0 +1,89 @@
+:root {
+  font-family: "Noto Sans SC", "Segoe UI Emoji", sans-serif;
+  color: #e4e9df;
+  background: #101915;
+}
+
+* { box-sizing: border-box; }
+
+.conversation-stage {
+  background: #101915;
+  color: #e4e9df;
+}
+
+.generic-chat {
+  --accent: #72b99a;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 92px minmax(0, 1fr) 54px;
+  background: #101915;
+  overflow: hidden;
+}
+
+.chat-header, .chat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  background: #14221b;
+  border-bottom: 1px solid #2b3b31;
+}
+.chat-header > div { display: flex; align-items: baseline; gap: 20px; }
+.chat-header strong { font-size: 30px; font-weight: 600; letter-spacing: .02em; }
+.chat-header span, .chat-footer {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  letter-spacing: .08em;
+  color: #a9baae;
+}
+.chat-header__status { color: var(--accent) !important; }
+.chat-footer { border-top: 1px solid #2b3b31; border-bottom: 0; background: #14221b; }
+
+.chat-viewport { position: relative; overflow: hidden; padding: 38px 64px 24px; }
+.chat-stream { will-change: transform; }
+.message { max-width: 1500px; margin: 0 auto 34px; }
+.message__identity { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #b7c4ba; font-size: 18px; }
+.message__avatar {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border: 1px solid #42564a; border-radius: 50%; color: #e4e9df;
+  font-size: 14px; font-weight: 600;
+}
+.message--user .message__avatar { background: var(--accent); border-color: var(--accent); color: #101915; }
+.message__number { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 14px; color: #8ea395; }
+.message__body {
+  position: relative; margin-left: 48px; padding: 8px 28px;
+  border: 1px solid #2b3b31; border-radius: 8px; background: #17251d;
+}
+.message--user .message__body { background: #1b3024; border-color: #3a5544; }
+.content-block { position: relative; padding: 12px 0; transform-origin: center top; }
+.content-block + .content-block { border-top: 1px solid #2b3b31; }
+.content-block.is-active { outline: 1px solid color-mix(in srgb, var(--accent) 68%, transparent); outline-offset: 8px; border-radius: 2px; }
+.registration-mark::before, .registration-mark::after {
+  content: ""; position: absolute; width: 16px; height: 16px; top: -9px; pointer-events: none;
+}
+.registration-mark::before { left: -9px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.registration-mark::after { right: -9px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.content-block p, .content-block ul, .content-block ol { margin: 0 0 14px; }
+.content-block > :last-child, .content-block p:last-child { margin-bottom: 0; }
+.content-block p, .content-block li { font-size: 27px; line-height: 1.72; overflow-wrap: anywhere; }
+.content-block h1, .content-block h2, .content-block h3 { font-size: 32px; line-height: 1.4; margin: 4px 0 14px; }
+.content-block code { font-family: "JetBrains Mono", monospace; }
+.content-block :not(pre) > code { padding: 2px 7px; border-radius: 4px; background: #26352d; color: #bce4ce; font-size: .88em; }
+.content-block pre {
+  margin: 0; padding: 24px 26px; overflow: hidden; border: 1px solid #34473b;
+  border-radius: 6px; background: #0d1511; color: #d6e3d9;
+  white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+}
+.content-block pre code {
+  display: block; padding-left: 2em; text-indent: -2em each-line;
+  font-size: 21px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.text-link { color: #9fd5b8; text-decoration: underline; text-underline-offset: 5px; }
+.omitted-asset { color: #d3a657; }
+.chat-measure { position: absolute; visibility: hidden; pointer-events: none; left: 64px; right: 64px; top: 130px; }
+.chat-measure .message { width: 1500px; max-width: 1500px; }
+.hljs-keyword, .hljs-selector-tag { color: #9fd5b8; }
+.hljs-string, .hljs-attr { color: #d7c795; }
+.hljs-comment { color: #71877a; }
+.hljs-number, .hljs-literal { color: #d3a657; }
