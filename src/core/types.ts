@@ -29,6 +29,7 @@ export type PlaybackConfig = {
   fps: 30;
   globalSpeed: number;
   textCharactersPerSecond: number;
+  userTextCharactersPerSecond?: number | null;
   codeLinesPerSecond: number;
   minimumMessageHoldSeconds: number;
   minimumBlockHoldSeconds: number;

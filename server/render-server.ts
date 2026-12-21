@@ -95,6 +95,9 @@ const parseProject = (value: unknown, musicUrl: string | null): ConversationProj
     ...DEFAULT_PLAYBACK_CONFIG,
     globalSpeed: finite(rawPlayback.globalSpeed, 1, 0.25, 4),
     textCharactersPerSecond: finite(rawPlayback.textCharactersPerSecond, 12, 1, 60),
+    userTextCharactersPerSecond: rawPlayback.userTextCharactersPerSecond === null
+      ? null
+      : finite(rawPlayback.userTextCharactersPerSecond, 12, 1, 60),
     codeLinesPerSecond: finite(rawPlayback.codeLinesPerSecond, 6, 1, 30),
     minimumMessageHoldSeconds: finite(rawPlayback.minimumMessageHoldSeconds, 0.8, 0, 10),
     minimumBlockHoldSeconds: finite(rawPlayback.minimumBlockHoldSeconds, 0.6, 0, 10),

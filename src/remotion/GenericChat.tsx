@@ -12,6 +12,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Send,
   Settings,
   Share2,
   Sparkles,
@@ -63,7 +64,14 @@ export const GenericChat: React.FC<{ project: ConversationProject }> = ({
       const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
       return blockEvent && frame >= blockEvent.appearFrame;
     }),
-  ).slice(-2);
+  );
+  const activeInputMessage = project.messages.find((message) => {
+    if (message.role !== "user") return false;
+    const events = project.timeline.events.filter((candidate) => candidate.messageId === message.id);
+    const first = events[0];
+    const last = events.at(-1);
+    return first && last && frame >= first.appearFrame && frame < last.holdEndFrame;
+  });
 
   return (
     <div className="generic-chat" style={{ "--accent": project.accentColor } as React.CSSProperties}>
@@ -75,7 +83,9 @@ export const GenericChat: React.FC<{ project: ConversationProject }> = ({
             {visibleMessages.map((message) => {
               const blocks = project.blocks.filter((block) => block.messageId === message.id);
               const messageEvents = blocks.map((block) => project.timeline.events.find((candidate) => candidate.blockId === block.id)).filter((candidate) => candidate !== undefined);
-              const visible = messageEvents.some((candidate) => frame >= candidate.appearFrame);
+              const visible = message.role === "user"
+                ? messageEvents.every((candidate) => frame >= candidate.holdEndFrame)
+                : messageEvents.some((candidate) => frame >= candidate.appearFrame);
               if (!visible) return null;
               const complete = messageEvents.every((candidate) => frame >= candidate.holdEndFrame);
               return (
@@ -94,7 +104,15 @@ export const GenericChat: React.FC<{ project: ConversationProject }> = ({
             })}
           </div>
         </div>
-        <div className="chat-composer"><Plus size={20} /><span>给 AI 助手发送消息</span><div className="composer-actions"><Mic size={19} /><span className="voice-button"><AudioLines size={19} /></span></div></div>
+        <div className="chat-composer"><Plus size={20} />{activeInputMessage ? (
+          <div className="composer-message">
+            {project.blocks.filter((block) => block.messageId === activeInputMessage.id).map((block) => {
+              const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
+              if (!blockEvent || frame < blockEvent.appearFrame) return null;
+              return <ContentBlockView key={block.id} block={block} event={blockEvent} frame={frame} active={false} />;
+            })}
+          </div>
+        ) : <span>给 AI 助手发送消息</span>}<div className="composer-actions"><Mic size={19} />{activeInputMessage ? <span className="send-button"><Send size={17} /></span> : <span className="voice-button"><AudioLines size={19} /></span>}</div></div>
       </main>
     </div>
   );

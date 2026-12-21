@@ -30,10 +30,13 @@ export const buildTimeline = ({
         block.kind === "code"
           ? block.lineCount
           : Array.from(block.text).length;
+      const textCharactersPerSecond = message.role === "user"
+        ? config.userTextCharactersPerSecond ?? config.textCharactersPerSecond
+        : config.textCharactersPerSecond;
       const unitsPerSecond =
         block.kind === "code"
           ? config.codeLinesPerSecond
-          : config.textCharactersPerSecond;
+          : textCharactersPerSecond;
       const revealFrames = Math.max(
         1,
         Math.ceil((units / unitsPerSecond) * config.fps / speed),

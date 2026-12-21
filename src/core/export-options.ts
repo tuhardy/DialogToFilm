@@ -22,6 +22,14 @@ export const validateExportOptions = (
     };
   }
 
+  const userSpeed = input.playback.userTextCharactersPerSecond;
+  if (userSpeed != null && (!Number.isFinite(userSpeed) || userSpeed <= 0)) {
+    return {
+      ok: false,
+      issues: [{ field: "userTextCharactersPerSecond", message: "用户输入速度必须大于 0" }],
+    };
+  }
+
   const startIndex = input.playback.startMessageId
     ? input.messages.findIndex(
         (message) => message.id === input.playback.startMessageId,

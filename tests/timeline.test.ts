@@ -133,4 +133,24 @@ describe("timeline", () => {
       ],
     });
   });
+
+  it("uses independent input speeds for user and assistant messages", () => {
+    const twoRoles: Message[] = [
+      messages[0]!,
+      { id: "m002", ordinal: 2, role: "assistant", sourceText: "你好" },
+    ];
+    const result = buildTimeline({
+      messages: twoRoles,
+      blocks: blockizeMessages(twoRoles),
+      config: { ...config, userTextCharactersPerSecond: 4 },
+    });
+
+    expect(result).toMatchObject({
+      durationInFrames: 135,
+      events: [
+        { messageId: "m001", revealEndFrame: 15 },
+        { messageId: "m002", appearFrame: 60, revealEndFrame: 90 },
+      ],
+    });
+  });
 });

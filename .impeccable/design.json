@@ -167,7 +167,7 @@
       { "name": "text-stream", "value": "linear frame interpolation of revealProgress; floor(totalCharacters × revealProgress), Unicode-aware slicing", "purpose": "Character-by-character ordinary text output while preserving bold, italic, inline-code and link spans." },
       { "name": "code-prefix-stream", "value": "Array.from(source).slice(0, visibleCharacters)", "purpose": "Generates code from its source prefix while preserving wrapping, indentation and syntax highlighting; no Markdown fence is shown." },
       { "name": "stream-cursor", "value": "16-frame cycle; visible when frame % 16 < 8", "purpose": "A 2px accent cursor on the active text line or code prefix." },
-      { "name": "message-window", "value": "appeared messages filtered by timeline, then slice(-2); flex-end alignment", "purpose": "Keeps only the latest two messages naturally bottom-aligned above the composer without a separate scrolling animation." },
+      { "name": "message-window", "value": "all appeared messages; absolute bottom 110px; no history slicing", "purpose": "Preserves full conversation history while keeping the newest readable content above the composer without a separate scrolling animation." },
       { "name": "reduced-motion", "value": "scroll-behavior: auto !important; transition-duration: .01ms !important", "purpose": "Workbench preference fallback under prefers-reduced-motion: reduce." }
     ],
     "breakpoints": [
@@ -261,13 +261,13 @@
   ],
   "narrative": {
     "northStar": "轻巧对话纸页",
-    "overview": "系统把复杂的本地渲染流程收进一张明亮、熟悉的对话纸页：工作台负责输入、参数、预览和导出，成片则只呈现通用 AI 对话。白色与浅中性色构成大部分面积，靛蓝紫标记主动作，浅蓝用户气泡与淡紫助手头像提供轻微卡通感；信息层级依靠留白、细边界和少量柔和结构阴影，而不是深色主题或装饰性框架。\n\n视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。最近两条消息在中央列底部自然对齐，悬浮 composer 固定在下方，阅读不被多余 chrome 打断。",
+    "overview": "系统把复杂的本地渲染流程收进一张明亮、熟悉的对话纸页：工作台负责输入、参数、预览和导出，成片则只呈现通用 AI 对话。白色与浅中性色构成大部分面积，靛蓝紫标记主动作，浅蓝用户气泡与淡紫助手头像提供轻微卡通感；信息层级依靠留白、细边界和少量柔和结构阴影，而不是深色主题或装饰性框架。\n\n视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。用户消息先在悬浮 composer 中逐字输入，发送后才进入对话；完整历史在中央列底部自然对齐，阅读不被多余 chrome 打断。",
     "keyCharacteristics": [
       "白色内容面、浅灰工作台与淡灰蓝侧栏，靛蓝紫只承担动作和当前态。",
       "Segoe UI / Microsoft YaHei / Noto Sans SC 系统栈负责连续语言，JetBrains Mono 只负责代码与测量。",
       "桌面三列工作台；成片内为 264px 侧栏与居中 760px 对话列。",
       "8–14px 控件和面板圆角，20px 气泡与 composer；用户气泡右下收至 6px。",
-      "普通文本逐字符输出并保留行内格式，代码按源码前缀生成；视口只保留最近两条消息。"
+      "普通文本逐字符输出并保留行内格式，代码按源码前缀生成；用户与助手速度可分别调整，完整历史自然推进。"
     ],
     "rules": [
       { "name": "The Two-Accent Rule", "body": "工作台主动作使用 Workbench Indigo，成片默认使用 Conversation Indigo；二者保持同一冷紫家族但不互相替换，用户浅蓝气泡不变成第三种行动按钮色。", "section": "colors" },
@@ -276,7 +276,7 @@
     ],
     "dos": [
       "Do 保留工作台 56px 顶栏和桌面三列结构，在 680px 以下按预览、输入、设置堆叠。",
-      "Do 让成片保持 264px 侧栏、760px 中央列与 60px 悬浮 composer，并将最近两条消息自然底部对齐。",
+      "Do 让成片保持 264px 侧栏、760px 中央列与 60px 悬浮 composer，并将完整历史自然底部对齐。",
       "Do 使用系统无衬线栈排连续语言，仅把 JetBrains Mono 用于代码与测量。",
       "Do 让普通文本逐字符输出并保留粗体、斜体、行内代码和链接，让代码按源码前缀生成并自然换行。",
       "Do 用白底、浅中性边界与低透明柔和阴影建立层级，用浅蓝用户气泡和淡紫 Bot 区分角色。",
@@ -288,7 +288,7 @@
       "Don't 给助手正文加厚重卡片，或让用户气泡与助手正文失去左右角色差异。",
       "Don't 用等宽字体排连续正文，或新增独立展示字体和人为字距风格。",
       "Don't 为普通面板、助手正文或代码块增加硬偏移阴影、悬浮投影或装饰光晕。",
-      "Don't 一次堆叠全部历史消息、让预览与导出各自推算动画，或用横向自动滚动展示超宽代码。"
+      "Don't 为节省空间直接删除历史消息、让预览与导出各自推算动画，或用横向自动滚动展示超宽代码。"
     ]
   }
 }
