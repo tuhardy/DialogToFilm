@@ -17,7 +17,7 @@ const project = {
   blocks,
   playback,
   timeline,
-  accentColor: "#72B99A",
+  accentColor: "#5F68C5",
   music: null,
 };
 const frame = timeline.events[0]?.revealEndFrame ?? 0;

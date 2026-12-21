@@ -1,9 +1,27 @@
 import React from "react";
-import { continueRender, delayRender, interpolate, useCurrentFrame } from "remotion";
+import {
+  AudioLines,
+  Bot,
+  ChevronDown,
+  Copy,
+  Folder,
+  MessageCircle,
+  Mic,
+  MoreHorizontal,
+  PanelLeft,
+  Plus,
+  RotateCcw,
+  Search,
+  Settings,
+  Share2,
+  Sparkles,
+  ThumbsDown,
+  ThumbsUp,
+} from "lucide-react";
+import { useCurrentFrame } from "remotion";
 import type { ConversationProject } from "./types";
 import { ContentBlockView } from "./ContentBlockView";
 
-type Measurements = Record<string, { top: number; bottom: number }>;
 
 const eventAtFrame = (project: ConversationProject, frame: number) => {
   let index = -1;
@@ -14,129 +32,70 @@ const eventAtFrame = (project: ConversationProject, frame: number) => {
   return { index, event: project.timeline.events[index] };
 };
 
+const ChatSidebar: React.FC<{ title: string }> = ({ title }) => (
+  <aside className="chat-sidebar">
+    <div className="sidebar-brand"><span className="brand-symbol"><Sparkles size={20} /></span><strong>AI 对话</strong><span className="sidebar-brand-icons"><Search size={18} /><PanelLeft size={18} /></span></div>
+    <button className="new-chat-button" type="button"><Plus size={18} />新对话</button>
+    <nav className="sidebar-nav">
+      <div className="sidebar-nav-row is-selected"><MessageCircle size={18} />对话</div>
+      <div className="sidebar-nav-row"><Folder size={18} />项目</div>
+      <div className="sidebar-nav-row"><Settings size={18} />设置</div>
+    </nav>
+    <div className="recent-label">最近</div>
+    <div className="recent-list">
+      <div className="recent-row is-current">{title}</div>
+      <div className="recent-row">代码与创作</div>
+      <div className="recent-row">灵感记录</div>
+    </div>
+    <div className="sidebar-account"><span className="local-avatar">你</span><div><strong>本地工作区</strong><span>内容仅在此设备处理</span></div></div>
+  </aside>
+);
+
 export const GenericChat: React.FC<{ project: ConversationProject }> = ({
   project,
 }) => {
   const frame = useCurrentFrame();
-  const viewportRef = React.useRef<HTMLDivElement>(null);
-  const measureRef = React.useRef<HTMLDivElement>(null);
-  const [measurements, setMeasurements] = React.useState<Measurements>({});
-
-  React.useLayoutEffect(() => {
-    let cancelled = false;
-    const handle = delayRender("Loading local fonts and measuring conversation");
-    const measure = () => {
-      if (cancelled || !measureRef.current) return;
-      const rootTop = measureRef.current.getBoundingClientRect().top;
-      const next: Measurements = {};
-      for (const element of measureRef.current.querySelectorAll<HTMLElement>(
-        "[data-block-id]",
-      )) {
-        const id = element.dataset.blockId;
-        if (!id) continue;
-        const rect = element.getBoundingClientRect();
-        next[id] = { top: rect.top - rootTop, bottom: rect.bottom - rootTop };
-      }
-      setMeasurements(next);
-      requestAnimationFrame(() => {
-        if (!cancelled) continueRender(handle);
-      });
-    };
-    void document.fonts.ready.then(measure);
-    return () => { cancelled = true; };
-  }, [project.blocks]);
-
-  const { index, event } = eventAtFrame(project, frame);
-  const previousEvent = index > 0 ? project.timeline.events[index - 1] : undefined;
-
-  const targetFor = (targetEvent: typeof event) => {
-    if (!targetEvent) return 0;
-    const measurement = measurements[targetEvent.blockId];
-    const viewportHeight = viewportRef.current?.clientHeight ?? 780;
-    if (!measurement) return 0;
-    return Math.max(0, measurement.bottom - viewportHeight + 56);
-  };
-
-  const scrollFrom = targetFor(previousEvent);
-  const scrollTo = targetFor(event);
-  const longTarget = event
-    ? (measurements[event.blockId]?.bottom ?? 0) -
-      (measurements[event.blockId]?.top ?? 0) >
-      (viewportRef.current?.clientHeight ?? 780) * 0.62
-    : false;
-  const scrollEnd = event && longTarget ? event.holdEndFrame : event?.scrollEndFrame;
-  const scroll = event && scrollEnd !== undefined
-    ? interpolate(frame, [event.scrollStartFrame, Math.max(event.scrollStartFrame + 1, scrollEnd)], [scrollFrom, scrollTo], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })
-    : 0;
+  const title = project.messages[0]?.sourceText.replace(/\s+/g, " ").slice(0, 16) || "新的对话";
+  const { event } = eventAtFrame(project, frame);
+  const visibleMessages = project.messages.filter((message) =>
+    project.blocks.some((block) => {
+      if (block.messageId !== message.id) return false;
+      const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
+      return blockEvent && frame >= blockEvent.appearFrame;
+    }),
+  ).slice(-2);
 
   return (
     <div className="generic-chat" style={{ "--accent": project.accentColor } as React.CSSProperties}>
-      <header className="chat-header">
-        <div>
-          <strong>对话记录</strong>
-          <span>CONVERSATION / LOCAL</span>
+      <ChatSidebar title={title} />
+      <main className="chat-main">
+        <header className="chat-topbar"><span>{title}<ChevronDown className="title-chevron" size={16} /></span><div><Share2 size={19} /><MoreHorizontal size={20} /></div></header>
+        <div className="conversation-scroll">
+          <div className="conversation-column">
+            {visibleMessages.map((message) => {
+              const blocks = project.blocks.filter((block) => block.messageId === message.id);
+              const messageEvents = blocks.map((block) => project.timeline.events.find((candidate) => candidate.blockId === block.id)).filter((candidate) => candidate !== undefined);
+              const visible = messageEvents.some((candidate) => frame >= candidate.appearFrame);
+              if (!visible) return null;
+              const complete = messageEvents.every((candidate) => frame >= candidate.holdEndFrame);
+              return (
+                <article className={`message message--${message.role}`} key={message.id}>
+                  {message.role === "assistant" ? <div className="assistant-identity"><span className="assistant-avatar"><Bot size={20} /></span><span>AI 助手</span></div> : null}
+                  <div className="message__body">
+                    {blocks.map((block) => {
+                      const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
+                      if (!blockEvent || frame < blockEvent.appearFrame) return null;
+                      return <ContentBlockView key={block.id} block={block} event={blockEvent} frame={frame} active={event?.blockId === block.id} />;
+                    })}
+                  </div>
+                  {message.role === "assistant" && complete ? <div className="assistant-actions"><Copy size={16} /><ThumbsUp size={16} /><ThumbsDown size={16} /><RotateCcw size={16} /></div> : null}
+                </article>
+              );
+            })}
+          </div>
         </div>
-        <span className="chat-header__status">原文回放 · 1080P</span>
-      </header>
-      <div className="chat-viewport" ref={viewportRef}>
-        <div className="chat-stream" style={{ transform: `translateY(${-scroll}px)` }}>
-          {project.messages.map((message) => {
-            const blocks = project.blocks.filter((block) => block.messageId === message.id);
-            const visible = blocks.some((block) => {
-              const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
-              return blockEvent && frame >= blockEvent.appearFrame;
-            });
-            if (!visible) return null;
-            return (
-              <article className={`message message--${message.role}`} key={message.id}>
-                <div className="message__identity">
-                  <span className="message__avatar">{message.role === "user" ? "你" : "AI"}</span>
-                  <span>{message.role === "user" ? "用户" : "助手"}</span>
-                  <span className="message__number">M{String(message.ordinal).padStart(2, "0")}</span>
-                </div>
-                <div className="message__body">
-                  {blocks.map((block) => {
-                    const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
-                    if (!blockEvent || frame < blockEvent.appearFrame) return null;
-                    return (
-                      <ContentBlockView
-                        key={block.id}
-                        block={block}
-                        event={blockEvent}
-                        frame={frame}
-                        active={event?.blockId === block.id}
-                      />
-                    );
-                  })}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-      <footer className="chat-footer">
-        <span>{String(Math.max(0, index + 1)).padStart(2, "0")} / {String(project.timeline.events.length).padStart(2, "0")} BLOCKS</span>
-        <span>{Math.floor(frame / 30).toString().padStart(2, "0")} SEC</span>
-      </footer>
-      <div className="chat-measure" ref={measureRef} aria-hidden="true">
-        {project.messages.map((message) => (
-          <article className={`message message--${message.role}`} key={message.id}>
-            <div className="message__identity">
-              <span className="message__avatar">{message.role === "user" ? "你" : "AI"}</span>
-              <span>{message.role === "user" ? "用户" : "助手"}</span>
-              <span className="message__number">M{String(message.ordinal).padStart(2, "0")}</span>
-            </div>
-            <div className="message__body">
-              {project.blocks.filter((block) => block.messageId === message.id).map((block) => (
-                <ContentBlockView key={block.id} block={block} event={undefined} frame={0} active={false} measurement />
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+        <div className="chat-composer"><Plus size={20} /><span>给 AI 助手发送消息</span><div className="composer-actions"><Mic size={19} /><span className="voice-button"><AudioLines size={19} /></span></div></div>
+      </main>
     </div>
   );
 };

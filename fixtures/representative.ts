@@ -18,7 +18,7 @@ function transition(state: State, event: Event): State {
 }
 \`\`\`
 用户：如果回答很长，视频应该怎样保持阅读位置，而不是突然跳到下一条？
-助手：长内容需要拆成稳定的块。普通段落可以逐步显示，代码按块出现；视窗只跟随当前块，旧消息在空间不足时自然离开。
+助手：长内容需要拆成稳定的块。普通段落逐字输出，代码按源码前缀逐步生成；视窗只跟随当前块，旧消息在空间不足时自然离开。
 助手：这是一段用于压力验证的长中文说明。我们故意让内容超过普通气泡的高度，检查本地字体加载后是否发生换行变化，检查滚动是否只在需要时发生，也检查超长链接 https://example.com/this/is/a/very/long/path/that/must/wrap/without/creating/horizontal/scrolling 和代码中的缩进是否仍然清晰。预览与成片必须读取同一份时间线，不能各自猜测动画进度。✅
 \`\`\`css
 .chat-viewport {
@@ -55,7 +55,7 @@ export const representativeProject = {
   blocks: representativeBlocks,
   playback: representativePlayback,
   timeline: representativeTimeline,
-  accentColor: "#72B99A",
+  accentColor: "#5F68C5",
   music: {
     kind: "local" as const,
     name: "representative.mp3",

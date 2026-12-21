@@ -31,6 +31,6 @@ export const stressProject = {
   blocks: normalizedStressBlocks,
   playback: stressPlayback,
   timeline: stressTimeline,
-  accentColor: "#72B99A",
+  accentColor: "#5F68C5",
   music: null,
 };

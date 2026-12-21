@@ -40,7 +40,7 @@ export const PlaybackSettings: React.FC<Props> = ({
   const duration = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   const messageOptions = messages.map((message) => (
     <option value={message.id} key={message.id}>
-      M{String(message.ordinal).padStart(2, "0")} · {message.role === "user" ? "用户" : "助手"} · {message.sourceText.slice(0, 18)}
+      第 {message.ordinal} 条 · {message.role === "user" ? "用户" : "助手"} · {message.sourceText.slice(0, 18)}
     </option>
   ));
 
@@ -70,8 +70,8 @@ export const PlaybackSettings: React.FC<Props> = ({
       <label className="field"><span>文字速度 <output>{playback.textCharactersPerSecond} 字/秒</output></span><input type="range" min="4" max="30" step="1" value={playback.textCharactersPerSecond} onChange={(event) => onPlaybackChange({ textCharactersPerSecond: Number(event.target.value) })} /></label>
       <label className="field"><span>最短阅读停留 <output>{playback.minimumBlockHoldSeconds.toFixed(1)} 秒</output></span><input type="range" min="0.2" max="3" step="0.1" value={playback.minimumBlockHoldSeconds} onChange={(event) => onPlaybackChange({ minimumBlockHoldSeconds: Number(event.target.value) })} /></label>
       <label className="field"><span>单条速度覆盖</span><select value={overrideMessageId} onChange={(event) => setOverrideMessageId(event.target.value)}><option value="">选择一条消息</option>{messageOptions}</select></label>
-      {overrideMessageId ? <label className="field"><span>M{String(messages.find((message) => message.id === overrideMessageId)?.ordinal ?? 0).padStart(2, "0")} 速度 <output>{overrideSpeed.toFixed(2)}×</output></span><input type="range" min="0.5" max="2" step="0.05" value={overrideSpeed} onChange={(event) => onPlaybackChange({ messageSpeedOverrides: { ...playback.messageSpeedOverrides, [overrideMessageId]: Number(event.target.value) } })} /></label> : null}
-      <fieldset className="accent-field"><legend>强调色</legend><div className="swatches">{["#72B99A", "#8FA8C9", "#C4A77A", "#B69ACB"].map((color) => <button key={color} type="button" className={`swatch${accentColor === color ? " is-selected" : ""}`} style={{ backgroundColor: color }} aria-label={`使用强调色 ${color}`} aria-pressed={accentColor === color} onClick={() => onAccentColor(color)} />)}</div></fieldset>
+      {overrideMessageId ? <label className="field"><span>第 {messages.find((message) => message.id === overrideMessageId)?.ordinal ?? 0} 条速度 <output>{overrideSpeed.toFixed(2)}×</output></span><input type="range" min="0.5" max="2" step="0.05" value={overrideSpeed} onChange={(event) => onPlaybackChange({ messageSpeedOverrides: { ...playback.messageSpeedOverrides, [overrideMessageId]: Number(event.target.value) } })} /></label> : null}
+      <fieldset className="accent-field"><legend>强调色</legend><div className="swatches">{["#5F68C5", "#4B748F", "#8A6545", "#7A5A91"].map((color) => <button key={color} type="button" className={`swatch${accentColor === color ? " is-selected" : ""}`} style={{ backgroundColor: color }} aria-label={`使用强调色 ${color}`} aria-pressed={accentColor === color} onClick={() => onAccentColor(color)} />)}</div></fieldset>
       <div className="music-field">
         <div className="music-field__heading"><span>背景音乐</span>{musicName ? <button className="text-button" type="button" onClick={() => onMusic(null)}><X size={14} />移除</button> : null}</div>
         <button className="button button--secondary button--full" type="button" onClick={() => musicRef.current?.click()}><Music2 size={16} />{musicName ?? "选择本地音频"}</button>

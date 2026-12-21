@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "microsoft yahei",
+        "createdAt": "2026-12-21T09:21:28.009Z",
+        "reason": "User-provided ChatGPT screenshots establish Windows system UI typography; revised design uses Segoe UI and Microsoft YaHei locally, with DESIGN.md to be refreshed at finish."
+      }
+    ]
+  }
+}

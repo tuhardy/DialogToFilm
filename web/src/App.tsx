@@ -35,7 +35,7 @@ export const App: React.FC = () => {
   }, []);
   const [playback, setPlayback] = React.useState({ ...DEFAULT_PLAYBACK_CONFIG });
   const [allowOverLimit, setAllowOverLimit] = React.useState(false);
-  const [accentColor, setAccentColor] = React.useState("#72B99A");
+  const [accentColor, setAccentColor] = React.useState("#5F68C5");
   const [music, setMusic] = React.useState<MusicSelection | null>(null);
   const [uploadError, setUploadError] = React.useState<string | null>(null);
   const [validationError, setValidationError] = React.useState<string | null>(null);

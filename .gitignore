@@ -12,6 +12,7 @@ Thumbs.db
 .impeccable/questions/
 .impeccable/mocks/
 .impeccable/review/
+.impeccable/build/
 .impeccable/shots/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
