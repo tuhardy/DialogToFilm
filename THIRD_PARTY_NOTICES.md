@@ -14,6 +14,7 @@
 
 - Noto Sans SC：通过 `@fontsource/noto-sans-sc` 本地打包，许可文本 `public/licenses/Noto-Sans-SC-LICENSE.txt`。
 - JetBrains Mono：通过 `@fontsource/jetbrains-mono` 本地打包，许可文本 `public/licenses/JetBrains-Mono-LICENSE.txt`。
+- Noto Serif SC：通过 `@fontsource/noto-serif-sc` 本地打包，仅用于 C 开场展示字体，许可文本 `public/licenses/Noto-Serif-SC-LICENSE.txt`。
 
 没有运行时 Google Fonts 请求，也没有打包微软雅黑等 Windows 专有字体。Emoji 使用操作系统字体回退，跨系统画面可能不同；当前目标平台为 Windows。
 

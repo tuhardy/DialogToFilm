@@ -3,11 +3,18 @@ import type { ExportOptionsInput, ExportValidation } from "./types";
 export const validateExportOptions = (
   input: ExportOptionsInput,
 ): ExportValidation => {
-  if (input.width !== 1920 || input.height !== 1080) {
+  const isPortrait = input.format === "portrait";
+  const validDimensions = isPortrait
+    ? input.width === 1080 && input.height === 1920
+    : input.width === 1920 && input.height === 1080;
+  if (!validDimensions) {
     return {
       ok: false,
       issues: [
-        { field: "dimensions", message: "首版仅支持 1920×1080 输出" },
+        {
+          field: "dimensions",
+          message: isPortrait ? "竖屏输出必须为 1080×1920" : "首版仅支持 1920×1080 输出",
+        },
       ],
     };
   }

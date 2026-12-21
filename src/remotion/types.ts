@@ -18,5 +18,6 @@ export type ConversationProject = {
   playback: PlaybackConfig;
   timeline: Timeline;
   accentColor: string;
+  format?: "landscape" | "portrait";
   music: ProjectMusic | null;
 };

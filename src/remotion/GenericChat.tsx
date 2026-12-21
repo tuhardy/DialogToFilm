@@ -19,19 +19,9 @@ import {
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
-import { useCurrentFrame } from "remotion";
 import type { ConversationProject } from "./types";
 import { ContentBlockView } from "./ContentBlockView";
-
-
-const eventAtFrame = (project: ConversationProject, frame: number) => {
-  let index = -1;
-  for (const [eventIndex, event] of project.timeline.events.entries()) {
-    if (frame < event.appearFrame) break;
-    index = eventIndex;
-  }
-  return { index, event: project.timeline.events[index] };
-};
+import { useConversationPlayback } from "./useConversationPlayback";
 
 const ChatSidebar: React.FC<{ title: string }> = ({ title }) => (
   <aside className="chat-sidebar">
@@ -55,23 +45,8 @@ const ChatSidebar: React.FC<{ title: string }> = ({ title }) => (
 export const GenericChat: React.FC<{ project: ConversationProject }> = ({
   project,
 }) => {
-  const frame = useCurrentFrame();
   const title = project.messages[0]?.sourceText.replace(/\s+/g, " ").slice(0, 16) || "新的对话";
-  const { event } = eventAtFrame(project, frame);
-  const visibleMessages = project.messages.filter((message) =>
-    project.blocks.some((block) => {
-      if (block.messageId !== message.id) return false;
-      const blockEvent = project.timeline.events.find((candidate) => candidate.blockId === block.id);
-      return blockEvent && frame >= blockEvent.appearFrame;
-    }),
-  );
-  const activeInputMessage = project.messages.find((message) => {
-    if (message.role !== "user") return false;
-    const events = project.timeline.events.filter((candidate) => candidate.messageId === message.id);
-    const first = events[0];
-    const last = events.at(-1);
-    return first && last && frame >= first.appearFrame && frame < last.holdEndFrame;
-  });
+  const { frame, event, visibleMessages, activeInputMessage } = useConversationPlayback(project);
 
   return (
     <div className="generic-chat" style={{ "--accent": project.accentColor } as React.CSSProperties}>

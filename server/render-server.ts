@@ -94,6 +94,9 @@ const parseProject = (value: unknown, musicUrl: string | null): ConversationProj
   const playback: PlaybackConfig = {
     ...DEFAULT_PLAYBACK_CONFIG,
     globalSpeed: finite(rawPlayback.globalSpeed, 1, 0.25, 4),
+    introFrames: candidate.format === "portrait"
+      ? finite(rawPlayback.introFrames, 60, 0, 600)
+      : 0,
     textCharactersPerSecond: finite(rawPlayback.textCharactersPerSecond, 12, 1, 60),
     userTextCharactersPerSecond: rawPlayback.userTextCharactersPerSecond === null
       ? null
@@ -124,6 +127,7 @@ const parseProject = (value: unknown, musicUrl: string | null): ConversationProj
     playback,
     timeline,
     accentColor,
+    format: candidate.format === "portrait" ? "portrait" : "landscape",
     music: musicUrl ? { kind: "local", name: "soundtrack", volume: finite((candidate.music as Record<string, unknown> | null)?.volume, 0.2, 0, 1), url: musicUrl } : null,
   };
 };
@@ -167,15 +171,23 @@ app.post("/api/render", async (req, res) => {
     try {
       const musicUrl = assetId ? `http://127.0.0.1:${port}/api/assets/${assetId}/file` : null;
       const project = parseProject(req.body.project, musicUrl);
+      const isPortrait = project.format === "portrait";
       const validation = validateExportOptions({
-        width: 1920, height: 1080, fps: 30, messages: project.messages,
+        width: isPortrait ? 1080 : 1920,
+        height: isPortrait ? 1920 : 1080,
+        format: project.format ?? "landscape",
+        fps: 30, messages: project.messages,
         playback: project.playback, timeline: project.timeline,
         allowOverLimit: req.body.allowOverLimit === true, music: project.music,
       });
       if (!validation.ok) throw new Error(validation.issues.map((issue) => issue.message).join("；"));
       await mkdir(outputDirectory, { recursive: true });
       const serveUrl = await getBundle();
-      const composition = await selectComposition({ serveUrl, id: "ConversationVideo", inputProps: project });
+      const composition = await selectComposition({
+        serveUrl,
+        id: isPortrait ? "MobileConversationVideo" : "ConversationVideo",
+        inputProps: project,
+      });
       await renderMedia({
         composition,
         serveUrl,

@@ -138,7 +138,7 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Video Content Display", "purpose": "23px Markdown level-one headings inside the 1080p conversation." },
+      "display": { "displayName": "Mobile Intro Display", "purpose": "1080×1920 C 开场原始问题的大字展示，使用 Noto Serif SC。" },
       "headline": { "displayName": "Video Content Headline", "purpose": "21px Markdown level-two headings inside the conversation." },
       "title": { "displayName": "Product Title", "purpose": "18px product identity in the 56px workbench header." },
       "video-brand": { "displayName": "Conversation Brand", "purpose": "19px generic AI identity in the 264px video sidebar." },
@@ -174,7 +174,8 @@
       { "name": "compact-desktop", "value": "max-width: 1240px" },
       { "name": "two-column", "value": "max-width: 1020px" },
       { "name": "stacked", "value": "max-width: 680px" },
-      { "name": "minimum-page", "value": "min-width: 320px" }
+      { "name": "minimum-page", "value": "min-width: 320px" },
+      { "name": "mobile-composition", "value": "1080x1920 portrait; 60-frame question intro; 52px body / 38px code" }
     ]
   },
   "components": [
@@ -261,13 +262,15 @@
   ],
   "narrative": {
     "northStar": "轻巧对话纸页",
-    "overview": "系统把复杂的本地渲染流程收进一张明亮、熟悉的对话纸页：工作台负责输入、参数、预览和导出，成片则只呈现通用 AI 对话。白色与浅中性色构成大部分面积，靛蓝紫标记主动作，浅蓝用户气泡与淡紫助手头像提供轻微卡通感；信息层级依靠留白、细边界和少量柔和结构阴影，而不是深色主题或装饰性框架。\n\n视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。用户消息先在悬浮 composer 中逐字输入，发送后才进入对话；完整历史在中央列底部自然对齐，阅读不被多余 chrome 打断。",
+    "overview": "系统把复杂的本地渲染流程收进一张明亮、熟悉的对话纸页：工作台负责输入、参数、预览和导出，成片则只呈现通用 AI 对话。白色与浅中性色构成大部分面积，靛蓝紫标记主动作，浅蓝用户气泡与淡紫助手头像提供轻微卡通感；信息层级依靠留白、细边界和少量柔和结构阴影，而不是深色主题或装饰性框架。\n\n视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。手机端采用 C 开场 + A 正文：先用原始用户问题做 2 秒大字开场，再进入 9:16 原生聊天。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。用户消息先在悬浮 composer 中逐字输入，发送后才进入对话；完整历史在中央列底部自然对齐，阅读不被多余 chrome 打断。",
     "keyCharacteristics": [
       "白色内容面、浅灰工作台与淡灰蓝侧栏，靛蓝紫只承担动作和当前态。",
       "Segoe UI / Microsoft YaHei / Noto Sans SC 系统栈负责连续语言，JetBrains Mono 只负责代码与测量。",
+      "Noto Serif SC 仅用于 C 开场大字展示，A 正文继续使用系统 sans。",
       "桌面三列工作台；成片内为 264px 侧栏与居中 760px 对话列。",
       "8–14px 控件和面板圆角，20px 气泡与 composer；用户气泡右下收至 6px。",
-      "普通文本逐字符输出并保留行内格式，代码按源码前缀生成；用户与助手速度可分别调整，完整历史自然推进。"
+      "普通文本逐字符输出并保留行内格式，代码按源码前缀生成；用户与助手速度可分别调整，完整历史自然推进。",
+      "手机端采用 C 开场 + A 正文，1080×1920 独立构图，正文 52px、代码 38px。"
     ],
     "rules": [
       { "name": "The Two-Accent Rule", "body": "工作台主动作使用 Workbench Indigo，成片默认使用 Conversation Indigo；二者保持同一冷紫家族但不互相替换，用户浅蓝气泡不变成第三种行动按钮色。", "section": "colors" },
@@ -286,7 +289,7 @@
       "Don't 恢复深绿主题、消息 M 编号、取景框或成片内性能指标。",
       "Don't 把参考聊天页面复刻成具体品牌 chrome，或增加营销 hero、宣传层和密集历史导航。",
       "Don't 给助手正文加厚重卡片，或让用户气泡与助手正文失去左右角色差异。",
-      "Don't 用等宽字体排连续正文，或新增独立展示字体和人为字距风格。",
+      "Don't 用等宽字体排连续正文，或在 A 正文再引入另一套展示字体。",
       "Don't 为普通面板、助手正文或代码块增加硬偏移阴影、悬浮投影或装饰光晕。",
       "Don't 为节省空间直接删除历史消息、让预览与导出各自推算动画，或用横向自动滚动展示超宽代码。"
     ]

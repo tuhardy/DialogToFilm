@@ -70,7 +70,7 @@ export const buildTimeline = ({
     );
   }
 
-  const durationInFrames = Math.max(1, cursor);
+  const durationInFrames = Math.max(1, cursor + (config.introFrames ?? 0));
   const estimatedSeconds = durationInFrames / config.fps;
 
   return {

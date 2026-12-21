@@ -7,10 +7,12 @@ type Props = {
   playback: PlaybackConfig;
   timeline: Timeline;
   allowOverLimit: boolean;
+  format: "landscape" | "portrait";
   musicName: string | null;
   musicVolume: number;
   accentColor: string;
   onPlaybackChange: (patch: Partial<PlaybackConfig>) => void;
+  onFormatChange: (format: "landscape" | "portrait") => void;
   onAllowOverLimit: (allow: boolean) => void;
   onMusic: (file: File | null) => void;
   onMusicVolume: (volume: number) => void;
@@ -22,10 +24,12 @@ export const PlaybackSettings: React.FC<Props> = ({
   playback,
   timeline,
   allowOverLimit,
+  format,
   musicName,
   musicVolume,
   accentColor,
   onPlaybackChange,
+  onFormatChange,
   onAllowOverLimit,
   onMusic,
   onMusicVolume,
@@ -50,7 +54,7 @@ export const PlaybackSettings: React.FC<Props> = ({
         <div><h2 id="settings-title">播放设置</h2><p>调整会同时作用于预览与导出</p></div>
       </div>
       <div className={`duration-readout${timeline.warnings.length ? " has-warning" : ""}`}>
-        <span>预估成片</span><strong>{duration}</strong><small>1920 × 1080 · 30 FPS</small>
+        <span>预估成片</span><strong>{duration}</strong><small>{format === "portrait" ? "1080 × 1920" : "1920 × 1080"} · 30 FPS</small>
       </div>
       {timeline.warnings.length ? (
         <label className="warning-check">
@@ -58,6 +62,7 @@ export const PlaybackSettings: React.FC<Props> = ({
           <span>超过两分钟。请缩小范围，或勾选确认放宽到 {duration}。</span>
         </label>
       ) : null}
+      <label className="field"><span>画幅</span><select value={format} onChange={(event) => onFormatChange(event.target.value as "landscape" | "portrait")}><option value="landscape">16:9 横屏</option><option value="portrait">9:16 竖屏</option></select></label>
       <div className="field-grid">
         <label className="field"><span>起始消息</span><select value={playback.startMessageId ?? ""} onChange={(event) => onPlaybackChange({ startMessageId: event.target.value || null })}><option value="">第一条</option>{messageOptions}</select></label>
         <label className="field"><span>结束消息</span><select value={playback.endMessageId ?? ""} onChange={(event) => onPlaybackChange({ endMessageId: event.target.value || null })}><option value="">最后一条</option>{messageOptions}</select></label>

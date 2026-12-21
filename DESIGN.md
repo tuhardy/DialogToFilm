@@ -26,7 +26,7 @@ colors:
   error: "#b95f54"
 typography:
   display:
-    fontFamily: "Segoe UI, Microsoft YaHei, Noto Sans SC, Segoe UI Emoji, sans-serif"
+    fontFamily: "Noto Serif SC, Songti SC, serif"
     fontSize: "23px"
     fontWeight: 600
     lineHeight: 1.45
@@ -230,7 +230,7 @@ components:
 
 系统把复杂的本地渲染流程收进一张明亮、熟悉的对话纸页：工作台负责输入、参数、预览和导出，成片则只呈现通用 AI 对话。白色与浅中性色构成大部分面积，靛蓝紫标记主动作，浅蓝用户气泡与淡紫助手头像提供轻微卡通感；信息层级依靠留白、细边界和少量柔和结构阴影，而不是深色主题或装饰性框架。
 
-视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。用户消息先在悬浮 composer 中逐字输入，发送后才进入对话；完整历史在中央列底部自然对齐，阅读不被多余 chrome 打断。
+视觉性格是精简、亲近、精巧，但不复制任何具体聊天产品的品牌外观。手机端采用 C 开场 + A 正文：先用原始用户问题做 2 秒大字开场，再进入 9:16 原生聊天。工作台保留可核对的参数与状态；1080p 对话画面取消消息编号、取景框和性能读数，让逐字符文字、行内格式与代码成为主角。用户消息先在悬浮 composer 中逐字输入，发送后才进入对话；完整历史在中央列底部自然对齐，阅读不被多余 chrome 打断。
 
 **Key Characteristics:**
 - 白色内容面、浅灰工作台与淡灰蓝侧栏，靛蓝紫只承担动作和当前态。
@@ -238,6 +238,7 @@ components:
 - 桌面三列工作台；成片内为 264px 侧栏与居中 760px 对话列。
 - 8–14px 控件和面板圆角，20px 气泡与 composer；用户气泡右下收至 6px。
 - 普通文本逐字符输出并保留行内格式，代码按源码前缀生成；用户与助手速度可分别调整，完整历史自然推进。
+- 手机端采用 C 开场 + A 正文，1080×1920 独立构图，正文 52px、代码 38px。
 
 ## Colors
 
@@ -275,11 +276,11 @@ components:
 
 ## Typography
 
-**Display Font:** Segoe UI（Microsoft YaHei、Noto Sans SC、Segoe UI Emoji、sans-serif 回退）
+**Display Font:** Noto Serif SC（Songti SC、serif 回退）
 **Body Font:** Segoe UI（Microsoft YaHei、Noto Sans SC、Segoe UI Emoji、sans-serif 回退）
 **Label/Mono Font:** JetBrains Mono（monospace 回退）
 
-**Character:** 系统无衬线栈让中文、English 与 Emoji 自然混排，不引入独立展示字体。正文以 400 为主，标题和动作集中在 500、600；等宽字体仅提供代码与参数测量的对齐感。
+**Character:** A 正文使用系统无衬线栈，让中文、English 与 Emoji 自然混排；C 开场单独使用 Noto Serif SC 形成大字展示声音。正文以 400 为主，标题和动作集中在 500、600；等宽字体仅提供代码与参数测量的对齐感。
 
 ### Hierarchy
 - **Display / Headline**（600，23px / 21px，1.45）：成片内 Markdown 一级、二级标题；三级标题为 18px。
@@ -305,6 +306,10 @@ components:
 成片是独立、固定的 1920×1080 坐标系，不跟随工作台重排。GenericChat 使用 264px 侧栏与流体主区，顶栏高 60px；对话和 composer 均为 `min(760px, 100% - 64px)` 宽并水平居中。阅读区从顶栏下方开始，上内边距 36px、底部留白 160px；完整历史内容列以绝对定位锚定在可阅读区底部 110px，消息间距 30px。composer 距底部 24px、高 60px。窄屏工作台通过整体缩放 16:9 预览展示这套成片构图；成片样式自身没有额外的窄屏断点。
 
 常规工作台控件高 36px，纵向节奏主要来自 8、12、14、16、18、20、24px。成片侧栏内边距为 18px 14px 16px，顶栏左右 gutter 为 28px；代码块间距 18px，列表项间距 4px。
+
+### 移动自媒体构图
+
+手机端默认使用 1080×1920 的独立 composition：前 60 帧为原始用户问题的大字开场，字号按内容长度取 46–72px，之后进入原生聊天。竖屏正文 52px、代码 38px，左右边距 64px，用户气泡最大 82%，不再保留桌面侧栏。composer 距底部 64px、高 112px；完整历史列绝对定位于可阅读区底部 220px。横竖屏通过 `useConversationPlayback` 共享时间线和输入状态，竖屏不是桌面画面的裁切版本。
 
 ## Elevation & Depth
 
@@ -380,6 +385,6 @@ composer 固定于主区底部，高 60px、20px 圆角，白底、1px 边界和
 - **Don't** 恢复深绿主题、消息 M 编号、取景框或成片内性能指标。
 - **Don't** 把参考聊天页面复刻成具体品牌 chrome，或增加营销 hero、宣传层和密集历史导航。
 - **Don't** 给助手正文加厚重卡片，或让用户气泡与助手正文失去左右角色差异。
-- **Don't** 用等宽字体排连续正文，或新增独立展示字体和人为字距风格。
+- **Don't** 用等宽字体排连续正文，或在 A 正文再引入另一套展示字体。
 - **Don't** 为普通面板、助手正文或代码块增加硬偏移阴影、悬浮投影或装饰光晕。
 - **Don't** 为节省空间直接删除历史消息、让预览与导出各自推算动画，或用横向自动滚动展示超宽代码。

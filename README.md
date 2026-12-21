@@ -1,6 +1,6 @@
 # 对话成片
 
-在本机把带有 `用户：` / `助手：` 标记的已有对话生成 16:9、1920×1080、H.264 MP4。React + TypeScript + Remotion + Vite + Express；无 AI 调用、云渲染或在线字体。
+在本机把带有 `用户：` / `助手：` 标记的已有对话生成适合手机自媒体的 9:16、1080×1920 H.264 MP4，也可切换 16:9、1920×1080 横屏。默认竖屏包含 2 秒原始用户问题大字开场和原生聊天正文。React + TypeScript + Remotion + Vite + Express；无 AI 调用、云渲染或在线字体。
 
 详细设计见 [实现计划](docs/IMPLEMENTATION.md)、[架构文档](docs/ARCHITECTURE.md) 与 [视觉系统](DESIGN.md)。
 
@@ -58,7 +58,8 @@ type State = "idle" | "ready";
 
 ## 播放与导出
 
-- 默认 1920×1080、30 fps、H.264、yuv420p、BT.709。
+- 默认 9:16、1080×1920、30 fps、H.264、yuv420p、BT.709；横屏可选 1920×1080。
+- 竖屏前 2 秒使用原始用户问题做大字开场，正文约 52px、代码约 38px；开场使用本地 Noto Serif SC，时长与软限制均计入这 2 秒。
 - 起止范围按消息编号，闭区间。
 - 全局速度和单条速度覆盖会同时改变展示、停留和滚动时间。
 - 用户输入速度与助手输出速度可分别调整；用户消息先在 composer 输入，发送后进入气泡。
@@ -74,8 +75,15 @@ type State = "idle" | "ready";
 # 代表性片段，含中文、Emoji、长代码、滚动和音乐
 npm run render
 
+# 手机端竖屏：2 秒大字开场 + 原生聊天
+npm run render:mobile
+
 # 近两分钟压力片段
 npx remotion render src/remotion/index.ts StressVideo out/stress.mp4 \
+  --pixel-format=yuv420p --color-space=bt709
+
+# 竖屏压力片段
+npx remotion render src/remotion/index.ts MobileStressVideo out/mobile-stress.mp4 \
   --pixel-format=yuv420p --color-space=bt709
 ```
 

@@ -51,8 +51,10 @@ const failures: string[] = [];
 
 if (!video) failures.push("缺少视频流");
 if (video?.codec_name !== "h264") failures.push("视频编码不是 H.264");
-if (video?.width !== 1920 || video?.height !== 1080) {
-  failures.push("分辨率不是 1920×1080");
+const validDimensions = (video?.width === 1920 && video?.height === 1080)
+  || (video?.width === 1080 && video?.height === 1920);
+if (!validDimensions) {
+  failures.push(`分辨率不符合支持的横屏或竖屏规格：${video?.width ?? "?"}×${video?.height ?? "?"}`);
 }
 if (video?.r_frame_rate !== "30/1") failures.push("帧率不是 30 fps");
 if (video?.pix_fmt !== "yuv420p") failures.push("像素格式不是 yuv420p");

@@ -28,6 +28,7 @@ export type ContentBlock =
 export type PlaybackConfig = {
   fps: 30;
   globalSpeed: number;
+  introFrames?: number;
   textCharactersPerSecond: number;
   userTextCharactersPerSecond?: number | null;
   codeLinesPerSecond: number;
@@ -82,6 +83,7 @@ export type ExportOptionsInput = {
   width: number;
   height: number;
   fps: 30;
+  format?: "landscape" | "portrait";
   messages: Message[];
   playback: PlaybackConfig;
   timeline: Timeline;

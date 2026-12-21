@@ -10,6 +10,7 @@ import {
 } from "../../src/core";
 import { REPRESENTATIVE_SOURCE } from "../../fixtures/representative";
 import { ConversationComposition } from "../../src/remotion/ConversationComposition";
+import { MobileConversationComposition, MOBILE_INTRO_FRAMES } from "../../src/remotion/MobileConversationComposition";
 import type { ConversationProject } from "../../src/remotion/types";
 import { ConversationInput } from "./components/ConversationInput";
 import { PlaybackSettings } from "./components/PlaybackSettings";
@@ -33,7 +34,8 @@ export const App: React.FC = () => {
       window.removeEventListener("resize", update);
     };
   }, []);
-  const [playback, setPlayback] = React.useState({ ...DEFAULT_PLAYBACK_CONFIG });
+  const [playback, setPlayback] = React.useState({ ...DEFAULT_PLAYBACK_CONFIG, introFrames: MOBILE_INTRO_FRAMES });
+  const [format, setFormat] = React.useState<"landscape" | "portrait">("portrait");
   const [allowOverLimit, setAllowOverLimit] = React.useState(false);
   const [accentColor, setAccentColor] = React.useState("#5F68C5");
   const [music, setMusic] = React.useState<MusicSelection | null>(null);
@@ -53,8 +55,9 @@ export const App: React.FC = () => {
     playback,
     timeline,
     accentColor,
+    format,
     music: music ? { kind: "local", name: music.name, volume: music.volume, url: music.url } : null,
-  }), [source, playback, timeline, accentColor, music]);
+  }), [source, playback, timeline, accentColor, music, format]);
 
   const changeSource = (next: string) => {
     setSource(next);
@@ -76,8 +79,9 @@ export const App: React.FC = () => {
 
   const startExport = async () => {
     const validation = validateExportOptions({
-      width: 1920,
-      height: 1080,
+      width: format === "portrait" ? 1080 : 1920,
+      height: format === "portrait" ? 1920 : 1080,
+      format,
       fps: 30,
       messages,
       playback,
@@ -111,19 +115,23 @@ export const App: React.FC = () => {
           {uploadError ? <p className="upload-error" role="alert">{uploadError}</p> : null}
         </div>
         <section className="preview-area" aria-labelledby="preview-title">
-          <div className="preview-heading"><div><h2 id="preview-title">成片预览</h2><p>预览与导出读取同一份时间线</p></div><span className="preview-badge">16:9</span></div>
+          <div className="preview-heading"><div><h2 id="preview-title">成片预览</h2><p>预览与导出读取同一份时间线</p></div><span className="preview-badge">{format === "portrait" ? "9:16" : "16:9"}</span></div>
           <div className="player-frame">
             {parsed.ok && messages.length ? (
               <Player
-                key={viewportWidth}
-                component={ConversationComposition}
+                key={`${format}-${viewportWidth}`}
+                component={format === "portrait" ? MobileConversationComposition : ConversationComposition}
                 inputProps={project}
                 durationInFrames={timeline.durationInFrames}
                 fps={30}
-                initialFrame={Math.min(timeline.events[0]?.revealEndFrame ?? 45, timeline.durationInFrames - 1)}
-                compositionWidth={1920}
-                compositionHeight={1080}
-                style={{ width: "100%", aspectRatio: "16 / 9" }}
+                initialFrame={(format === "portrait" ? MOBILE_INTRO_FRAMES : 0) + Math.min(timeline.events[1]?.revealEndFrame ?? timeline.events[0]?.revealEndFrame ?? 45, timeline.durationInFrames - 1)}
+                compositionWidth={format === "portrait" ? 1080 : 1920}
+                compositionHeight={format === "portrait" ? 1920 : 1080}
+                style={{
+                  width: format === "portrait" ? "min(100%, 42.1875vh)" : "100%",
+                  aspectRatio: format === "portrait" ? "9 / 16" : "16 / 9",
+                  margin: format === "portrait" ? "0 auto" : undefined,
+                }}
                 controls
                 clickToPlay
                 doubleClickToFullscreen
@@ -140,10 +148,15 @@ export const App: React.FC = () => {
           playback={playback}
           timeline={timeline}
           allowOverLimit={allowOverLimit}
+          format={format}
           musicName={music?.name ?? null}
           musicVolume={music?.volume ?? 0.2}
           accentColor={accentColor}
           onPlaybackChange={(patch) => setPlayback((current) => ({ ...current, ...patch }))}
+          onFormatChange={(nextFormat) => {
+            setFormat(nextFormat);
+            setPlayback((current) => ({ ...current, introFrames: nextFormat === "portrait" ? MOBILE_INTRO_FRAMES : 0 }));
+          }}
           onAllowOverLimit={setAllowOverLimit}
           onMusic={selectMusic}
           onMusicVolume={(volume) => setMusic((current) => current ? { ...current, volume } : null)}

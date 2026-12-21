@@ -153,4 +153,24 @@ describe("timeline", () => {
       ],
     });
   });
+
+  it("includes the mobile intro in total duration and soft-limit warnings", () => {
+    const result = buildTimeline({
+      messages,
+      blocks: blockizeMessages(messages),
+      config: { ...config, introFrames: 60, softDurationLimitSeconds: 2 },
+    });
+
+    expect(result).toMatchObject({
+      durationInFrames: 135,
+      estimatedSeconds: 4.5,
+      warnings: [
+        {
+          code: "soft-duration-exceeded",
+          limitSeconds: 2,
+          estimatedSeconds: 4.5,
+        },
+      ],
+    });
+  });
 });

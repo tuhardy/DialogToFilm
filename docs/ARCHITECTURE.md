@@ -69,6 +69,9 @@ src/
     index.ts                 # Remotion 入口与本地 Fontsource 字体
     Root.tsx                 # Composition 注册与 metadata
     ConversationComposition.tsx
+    MobileConversationComposition.tsx # 9:16 大字开场 + 原生聊天
+    MobileChat.tsx             # 竖屏消息与 composer
+    useConversationPlayback.ts # 横竖屏共享的播放状态
     GenericChat.tsx          # 消息、composer 输入流程与底部布局
     ContentBlockView.tsx
     Soundtrack.tsx
@@ -235,6 +238,13 @@ type Timeline = {
 5. composer 使用固定的底部偏移，确保最后的代码块与输入框不重叠；预览与最终渲染共用相同布局和帧数据。
 
 不引入异步字体回调或滚动状态接口。可阅读性由普通帧、长消息帧和最终帧的实际截图验证，而不是假定 CSS 行为。
+
+### 6.1 竖屏 composition
+
+- `MobileConversationComposition` 使用 1080×1920 坐标系，前 60 帧显示原始用户问题的大字开场，之后进入原生聊天。
+- 横竖屏通过 `useConversationPlayback` 共享消息出现、用户输入、历史可见性和角色速度逻辑，不复制时间线。
+- 服务端按 `format` 选择 `ConversationVideo` 或 `MobileConversationVideo`，并校验对应分辨率。
+- 工作台默认竖屏预览，横屏作为可切换输出，不把桌面布局直接裁切成竖屏。
 
 ## 7. Markdown 与不可信输入
 

@@ -121,4 +121,16 @@ describe("export option validation", () => {
       issues: [{ field: "music", message: "仅支持本地音乐文件" }],
     });
   });
+
+  it("accepts the mobile portrait output dimensions", () => {
+    const result = validateExportOptions({
+      ...validInput,
+      format: "portrait",
+      width: 1080,
+      height: 1920,
+      allowOverLimit: true,
+    });
+
+    expect(result).toEqual({ ok: true });
+  });
 });
