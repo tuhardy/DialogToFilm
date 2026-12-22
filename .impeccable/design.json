@@ -175,7 +175,7 @@
       { "name": "two-column", "value": "max-width: 1020px" },
       { "name": "stacked", "value": "max-width: 680px" },
       { "name": "minimum-page", "value": "min-width: 320px" },
-      { "name": "mobile-composition", "value": "1080x1920 portrait; 60-frame question intro; 52px body / 38px code" }
+      { "name": "mobile-composition", "value": "1080x1920 portrait; 60-frame question intro; 48px body / 40px code" }
     ]
   },
   "components": [
@@ -270,7 +270,7 @@
       "桌面三列工作台；成片内为 264px 侧栏与居中 760px 对话列。",
       "8–14px 控件和面板圆角，20px 气泡与 composer；用户气泡右下收至 6px。",
       "普通文本逐字符输出并保留行内格式，代码按源码前缀生成；用户与助手速度可分别调整，完整历史自然推进。",
-      "手机端采用 C 开场 + A 正文，1080×1920 独立构图，正文 52px、代码 38px。"
+      "手机端采用 C 开场 + A 正文，1080×1920 独立构图，正文 48px、代码 40px；前两条消息从顶部开始，避免早期大片空白。"
     ],
     "rules": [
       { "name": "The Two-Accent Rule", "body": "工作台主动作使用 Workbench Indigo，成片默认使用 Conversation Indigo；二者保持同一冷紫家族但不互相替换，用户浅蓝气泡不变成第三种行动按钮色。", "section": "colors" },

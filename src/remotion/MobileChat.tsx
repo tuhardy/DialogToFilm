@@ -55,7 +55,7 @@ export const MobileChat: React.FC<{ project: ConversationProject }> = ({
         <div className="mobile-topbar-actions"><Share2 size={32} /><MoreHorizontal size={34} /></div>
       </header>
       <div className="mobile-conversation-scroll">
-        <div className="mobile-conversation-column">
+        <div className={`mobile-conversation-column${visibleMessages.length <= 2 ? " is-early" : ""}`}>
           {visibleMessages.map((message) => {
             const blocks = project.blocks.filter((block) => block.messageId === message.id);
             const messageEvents = blocks.map((block) => project.timeline.events.find((candidate) => candidate.blockId === block.id)).filter((candidate) => candidate !== undefined);
